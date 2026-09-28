@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "framework": "nextjs",
+  "rewrites": [
+    {
+      "source": "/vi",
+      "destination": "/"
+    },
+    {
+      "source": "/vi/:path*",
+      "destination": "/:path*"
+    }
+  ],
+  "buildCommand": "npm run build",
+  "installCommand": "npm install"
+}
