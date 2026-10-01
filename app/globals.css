@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1c1917; 
+  --color-secondary: #0ea5e9;
+  --color-accent: #623f27; 
+  --color-accent-dark: #4a2f1d; 
+  --color-gold: #b48530; 
+  --color-emerald: #166534; 
+  --font-body: var(--font-body), system-ui, sans-serif;
+  --font-heading: var(--font-heading), system-ui, sans-serif;
+  --font-serif: var(--font-serif), serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  :root {
+    --background: 40 33% 98%;
+    --foreground: 20 14% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 20 14% 4%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 14% 4%;
+    --primary: 24 9.8% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 60 4.8% 95.9%;
+    --secondary-foreground: 24 9.8% 10%;
+    --muted: 60 4.8% 95.9%;
+    --muted-foreground: 25 5.3% 44.7%;
+    --accent: 60 4.8% 95.9%;
+    --accent-foreground: 24 9.8% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 20 5.9% 90%;
+    --input: 20 5.9% 90%;
+    --ring: 24 9.8% 10%;
+    --radius: 0.5rem;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  @apply text-stone-800;
+}
+
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg sm:rounded-xl bg-accent px-4 py-2 sm:px-6 sm:py-3 text-[13px] sm:text-sm font-bold text-white shadow-[0_2px_0_0_var(--color-accent-dark)] sm:shadow-[0_4px_0_0_var(--color-accent-dark)] transition-all duration-200 hover:bg-accent-dark active:translate-y-[2px] active:shadow-none disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .input-app {
+    @apply w-full h-11 rounded-xl border border-stone-200 bg-stone-50/80 px-4 text-sm font-medium text-stone-900 transition-all duration-200;
+    @apply placeholder:text-stone-400 placeholder:font-normal;
+    @apply hover:border-stone-300 hover:bg-white;
+    @apply focus-visible:outline-none focus-visible:border-accent focus-visible:bg-white focus-visible:ring-4 focus-visible:ring-accent/10;
+  }
+  
+  .vn-label {
+    @apply text-[11px] font-bold uppercase tracking-widest text-stone-500;
+  }
+  
+  .vn-label-section {
+    @apply font-heading text-lg font-bold text-stone-800;
+  }
+  
+  .vn-input {
+    @apply h-11 rounded-xl border border-stone-200 bg-white px-4 text-sm font-medium text-stone-900 shadow-sm transition-colors placeholder:text-stone-400 focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/20;
+  }
+  
+  .vn-select-trigger {
+    @apply h-11 rounded-xl border-stone-200 bg-white shadow-sm;
+  }
+}
+
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #fafaf9;
+}
+::-webkit-scrollbar-thumb {
+  background: #d6d3d1;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a29e;
+}
+
+@layer utilities {
+  /* Hide scrollbar but keep scroll behavior */
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Softer horizontal scroller on light surfaces */
+  .scrollbar-soft {
+    scrollbar-color: #d6d3d1 transparent;
+    scrollbar-width: thin;
+  }
+  .scrollbar-soft::-webkit-scrollbar {
+    height: 4px;
+    width: 4px;
+  }
+  .scrollbar-soft::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-soft::-webkit-scrollbar-thumb {
+    background: rgba(214, 211, 209, 0.9);
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background-clip: padding-box;
+  }
+  .scrollbar-soft::-webkit-scrollbar-thumb:hover {
+    background: rgba(168, 162, 158, 0.95);
+    background-clip: padding-box;
+  }
+
+  /* Auto-hide scrollbar: show only on interaction (hover/focus/active). */
+  .scrollbar-autohide {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+  .scrollbar-autohide::-webkit-scrollbar {
+    height: 4px;
+    width: 4px;
+  }
+  .scrollbar-autohide::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-autohide::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background-clip: padding-box;
+  }
+  .scrollbar-autohide:hover,
+  .scrollbar-autohide:focus-within,
+  .scrollbar-autohide:active {
+    scrollbar-color: rgba(214, 211, 209, 0.9) transparent;
+  }
+  .scrollbar-autohide:hover::-webkit-scrollbar-thumb,
+  .scrollbar-autohide:focus-within::-webkit-scrollbar-thumb,
+  .scrollbar-autohide:active::-webkit-scrollbar-thumb {
+    background: rgba(214, 211, 209, 0.9);
+    background-clip: padding-box;
+  }
+  .scrollbar-autohide:hover::-webkit-scrollbar-thumb:hover,
+  .scrollbar-autohide:focus-within::-webkit-scrollbar-thumb:hover,
+  .scrollbar-autohide:active::-webkit-scrollbar-thumb:hover {
+    background: rgba(168, 162, 158, 0.95);
+    background-clip: padding-box;
+  }
+}
+
+/* Animation Utilities */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes pulse-subtle {
+  0%, 100% {
+    transform: perspective(1200px) rotateX(0deg) scale(1.1);
+    box-shadow: 0 0 40px -10px rgba(234, 179, 8, 0.4);
+  }
+  50% {
+    transform: perspective(1200px) rotateX(0deg) scale(1.12);
+    box-shadow: 0 0 60px -5px rgba(234, 179, 8, 0.6);
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Interactive Tree Connector Lines */
+.rd3t-link {
+  stroke: #d6af37;
+  stroke-width: 2;
+  transition: all 0.3s ease;
+  fill: none;
+  opacity: 0.6;
+}
+
+/* Flowing effect on hover/active branches */
+.rd3t-link:hover {
+  stroke: var(--color-accent);
+  stroke-width: 3;
+  opacity: 1;
+}
+
+.rd3t-link--highlighted {
+  stroke: var(--color-accent);
+  stroke-width: 3.5;
+  opacity: 1;
+}
+
+.rd3t-link--compact {
+  stroke-width: 1.2;
+  opacity: 0.5;
+}
+
+.rd3t-link--compact-highlighted {
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+  opacity: 0.85;
+}
